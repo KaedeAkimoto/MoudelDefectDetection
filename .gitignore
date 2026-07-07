@@ -9,6 +9,8 @@ build/
 
 # IDE
 .vscode/
+.trae/
+
 
 # Large model files
 *.pt
