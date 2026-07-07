@@ -1,0 +1,25 @@
+<annotation>
+	<folder>my-project-name</folder>
+	<filename>9_dent_1.png</filename>
+	<path>/my-project-name/9_dent_1.png</path>
+	<source>
+		<database>Unspecified</database>
+	</source>
+	<size>
+		<width>674</width>
+		<height>577</height>
+		<depth>3</depth>
+	</size>
+	<object>
+		<name>dent</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>294</xmin>
+			<ymin>409</ymin>
+			<xmax>325</xmax>
+			<ymax>440</ymax>
+		</bndbox>
+	</object>
+</annotation>

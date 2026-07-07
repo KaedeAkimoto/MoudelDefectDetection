@@ -1,0 +1,37 @@
+<annotation>
+	<folder>my-project-name</folder>
+	<filename>3_wear_2.png</filename>
+	<path>/my-project-name/3_wear_2.png</path>
+	<source>
+		<database>Unspecified</database>
+	</source>
+	<size>
+		<width>869</width>
+		<height>707</height>
+		<depth>3</depth>
+	</size>
+	<object>
+		<name>wear</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>450</xmin>
+			<ymin>178</ymin>
+			<xmax>480</xmax>
+			<ymax>213</ymax>
+		</bndbox>
+	</object>
+	<object>
+		<name>wear</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>483</xmin>
+			<ymin>510</ymin>
+			<xmax>521</xmax>
+			<ymax>552</ymax>
+		</bndbox>
+	</object>
+</annotation>

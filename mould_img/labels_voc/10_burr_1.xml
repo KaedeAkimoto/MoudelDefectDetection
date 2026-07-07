@@ -1,0 +1,25 @@
+<annotation>
+	<folder>my-project-name</folder>
+	<filename>10_burr_1.png</filename>
+	<path>/my-project-name/10_burr_1.png</path>
+	<source>
+		<database>Unspecified</database>
+	</source>
+	<size>
+		<width>674</width>
+		<height>577</height>
+		<depth>3</depth>
+	</size>
+	<object>
+		<name>burr</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>239</xmin>
+			<ymin>289</ymin>
+			<xmax>264</xmax>
+			<ymax>331</ymax>
+		</bndbox>
+	</object>
+</annotation>

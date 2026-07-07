@@ -1,0 +1,25 @@
+<annotation>
+	<folder>my-project-name</folder>
+	<filename>1_wear_1.png</filename>
+	<path>/my-project-name/1_wear_1.png</path>
+	<source>
+		<database>Unspecified</database>
+	</source>
+	<size>
+		<width>674</width>
+		<height>577</height>
+		<depth>3</depth>
+	</size>
+	<object>
+		<name>wear</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>305</xmin>
+			<ymin>211</ymin>
+			<xmax>358</xmax>
+			<ymax>365</ymax>
+		</bndbox>
+	</object>
+</annotation>

@@ -1,0 +1,56 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# YOLO11 object detection model with P3-P5 outputs (3-head, 9v2)
+# Plan 9v2: C2PSA_MSDA backbone + DyHead detection head + MPDIoU loss
+# 消融实验：去除 P2 小目标头，验证 3 头 vs 4 头的对比
+
+# Parameters
+nc: 6
+scales:
+  n: [0.50, 0.25, 1024]
+  s: [0.50, 0.50, 1024]
+  m: [0.50, 1.00, 512]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.50, 512]
+
+# YOLO11n backbone with C2PSA_MSDA multi-scale dilated attention (与9v1相同)
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [-1, 2, C3k2, [256, False, 0.25]]
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [-1, 2, C3k2, [512, False, 0.25]]
+  - [-1, 1, Conv, [512, 3, 2]]
+  - [-1, 2, C2PSA_MSDA, [512]]
+  - [-1, 1, Conv, [1024, 3, 2]]
+  - [-1, 2, C2PSA_MSDA, [1024]]
+  - [-1, 1, Conv, [1024, 3, 1]]
+  - [-1, 2, C2PSA_MSDA, [1024]]
+
+# YOLO11n head with DyHead (P3-P5 3尺度，去掉P2分支)
+head:
+  # P5 → P4 上采样路径
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 6], 1, Concat, [1]]
+  - [-1, 2, C3k2, [512, False]]
+  - [-1, 1, DyHeadBlock, [6]]
+
+  # P4 → P3 上采样路径
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, False]]
+  - [-1, 1, DyHeadBlock, [6]]
+
+  # P3 → P4 下采样路径
+  - [-1, 1, Conv, [512, 3, 2]]
+  - [[-1, 14], 1, Concat, [1]]
+  - [-1, 2, C3k2, [512, True]]
+  - [-1, 1, DyHeadBlock, [6]]
+
+  # P4 → P5 下采样路径
+  - [-1, 1, Conv, [512, 3, 2]]
+  - [[-1, 9], 1, Concat, [1]]
+  - [-1, 2, C3k2, [1024, True]]
+  - [-1, 1, DyHeadBlock, [6]]
+
+  # 3尺度检测头 (P3-P5) — 取各尺度 DyHeadBlock 输出
+  - [[18, 22, 26], 1, Detect, [nc]]

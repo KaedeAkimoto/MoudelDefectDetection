@@ -1,0 +1,25 @@
+<annotation>
+	<folder>my-project-name</folder>
+	<filename>3_scratch_1.png</filename>
+	<path>/my-project-name/3_scratch_1.png</path>
+	<source>
+		<database>Unspecified</database>
+	</source>
+	<size>
+		<width>869</width>
+		<height>707</height>
+		<depth>3</depth>
+	</size>
+	<object>
+		<name>scratch</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>305</xmin>
+			<ymin>308</ymin>
+			<xmax>361</xmax>
+			<ymax>401</ymax>
+		</bndbox>
+	</object>
+</annotation>

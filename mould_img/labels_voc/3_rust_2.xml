@@ -1,0 +1,25 @@
+<annotation>
+	<folder>my-project-name</folder>
+	<filename>3_rust_2.png</filename>
+	<path>/my-project-name/3_rust_2.png</path>
+	<source>
+		<database>Unspecified</database>
+	</source>
+	<size>
+		<width>869</width>
+		<height>707</height>
+		<depth>3</depth>
+	</size>
+	<object>
+		<name>rust</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>479</xmin>
+			<ymin>334</ymin>
+			<xmax>546</xmax>
+			<ymax>442</ymax>
+		</bndbox>
+	</object>
+</annotation>

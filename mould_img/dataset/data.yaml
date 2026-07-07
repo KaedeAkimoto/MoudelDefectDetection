@@ -1,0 +1,6 @@
+# 模具缺陷检测数据集
+train: images/train
+val: images/val
+
+nc: 6
+names: ['rust', 'burr', 'crack', 'scratch', 'dent', 'wear']
